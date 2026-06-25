@@ -1,23 +1,23 @@
 <?php
     function createJWT($payload) {
         // Header
-        $header = json_encode(['typ' => 'JWT', 'alg' => 'HS256']);
+        $header = json_encode(['typ' => 'JWT', 'alg' => 'HS256']); // define typo y algoritmo de firma
         // Payload
-        $payload = json_encode($payload);
+        $payload = json_encode($payload); // contiene datos de usuario
 
         // Base64Url
         $header = base64_encode($header);
-        $header = str_replace(['+', '/', '='], ['-', '_', ''], $header);
-        $payload = base64_encode($payload);
+        $header = str_replace(['+', '/', '='], ['-', '_', ''], $header);  // remplazo de caracteres
+        $payload = base64_encode($payload);  
         $payload = str_replace(['+', '/', '='], ['-', '_', ''], $payload);
 
         // Firma
-        $signature = hash_hmac('sha256', $header . "." . $payload, 'mi1secreto', true);
+        $signature = hash_hmac('sha256', $header . "." . $payload, 'mi1secreto', true); // genera un has con el secretp(milisegundo)
         $signature = base64_encode($signature);
         $signature = str_replace(['+', '/', '='], ['-', '_', ''], $signature);
 
         // JWT
-        $jwt = $header . "." . $payload . "." . $signature;
+        $jwt = $header . "." . $payload . "." . $signature; // token final
         return $jwt;
     }
 

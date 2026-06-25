@@ -12,7 +12,7 @@ class UserModel extends Model{
     }
 
     public function getByUser($user) {
-        $query = $this->db->prepare('SELECT * FROM usuarios WHERE email = ?');
+        $query = $this->db->prepare('SELECT * FROM usuarios WHERE nombre = ?');
         $query->execute([$user]);
         $user = $query->fetch(PDO::FETCH_OBJ);
         return $user;

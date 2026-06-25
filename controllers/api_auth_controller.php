@@ -33,12 +33,12 @@ class ApiAuthController {
 
         $userFromDB = $this->userModel->getByUser($user);
         
-        if(!$userFromDB || !password_verify($password, $userFromDB->password)) {
+        if(!$userFromDB || !password_verify($password, $userFromDB->contraseña)) {
             return $res->json("Usuario o contraseña incorrecta", 401);
         }
 
         $payload = [
-            'sub' => $userFromDB->id,
+            'sub' => $userFromDB->id_usuario,
             'usuario' => $userFromDB->email,
             'roles' => [$userFromDB->rol, ''], 
             'exp' => time() + 3600

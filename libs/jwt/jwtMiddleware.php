@@ -16,4 +16,4 @@ class JWTMiddleware extends Middleware{
 
         $req->user = validateJWT($autenticar[1]);
         }   
-    }
+}
