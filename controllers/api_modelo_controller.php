@@ -130,18 +130,17 @@ class ApiModeloController {
     
 
     public function modificarModelo($req, $res) {
-
-        $id = $req->params->id ?? null;
+        $id_modelo = $req->params->id_modelo ?? null;
         $nombre = $req->body->nombre ?? null;
         $descripcion = $req->body->descripcion ?? null;
         $categoria = $req->body->categoria ?? null;
         $imagen = $req->body->imagen ?? null;
 
-        if($id != null) {
-            if($nombre && $descripcion && $categoria && $imagen) {
-                $exito = $this->modelo->modificarModelo($id, $nombre, $descripcion, $categoria, $imagen);
+        if($id_modelo != null) {
+            if($nombre && $descripcion && $categoria) {
+                $exito = $this->modelo->modificarModelo($id_modelo, $nombre, $descripcion, $categoria, $imagen);
                 if($exito) {
-                    return $res->json("Modelo modificado correctamente", 200);
+                    return $res->json([ "message" => "Modelo modificado correctamente" ], 200);
                 } else {
                     return $res->json("No se realizaron cambios en el modelo o el ID especificado no existe", 404);
                 }
@@ -152,4 +151,20 @@ class ApiModeloController {
             return $res->json("Error de datos: El parámetro ID es requerido para modificar el recurso", 400);
         }
     }
+
+    public function eliminarModelo($req, $res) {
+        $id_modelo = $req->params->id_modelo ?? null;
+    
+        if (!$id_modelo) {
+            return $res->json("Error en id", 400);
+        } else {
+            $eliminado = $this->modelo->eliminarModelo($id_modelo);
+            if ($eliminado > 0) {
+                return $res->json([ "message" => "Eliminado con éxito" ], 200);
+            } else {
+                return $res->json("El ID especificado no existe", 404);
+            }
+        }
+    }
+    
 }

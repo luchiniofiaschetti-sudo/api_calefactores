@@ -28,15 +28,16 @@ class ModeloModelApi extends Model {
         return $this->db->lastInsertId();
     }
 
-    public function modificarModelo($id, $nombre, $descripcion, $categoria, $imagen) {
-        $query = $this->db->prepare('UPDATE modelos SET nombre = ?, descripcion = ?, categoria = ?, imagen = ? WHERE id = ?');
-        $modificado = $query->execute([$nombre, $descripcion, $categoria, $imagen, $id]);
+    public function modificarModelo($id_modelo, $nombre, $descripcion, $categoria, $imagen) {
+        $query = $this->db->prepare('UPDATE modelos SET nombre = ?, descripcion = ?, categoria = ?, imagen = ? WHERE id_modelo = ?');
+        $modificado = $query->execute([$nombre, $descripcion, $categoria, $imagen, $id_modelo]);
         return $modificado;
     }
 
-    public function eliminarModelo($id) {
+    public function eliminarModelo($id_modelo) {
         $query = $this->db->prepare("DELETE FROM modelos WHERE id_modelo = ?");
-        $query->execute([$id]);
+        $query->execute([$id_modelo]);
+        return $query->rowCount();
     }
 
     public function getCalefactoresModeloId($id) {
